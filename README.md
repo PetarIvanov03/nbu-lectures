@@ -1,5 +1,7 @@
 # НБУ лекции
 
+*In English: saves everything from your Moodle courses at New Bulgarian University into one folder, sorted by topic. Not an official tool.*
+
 Всички материали от курсовете ти в [Moodle на НБУ](https://e-edu.nbu.bg), подредени в папка на компютъра. Всяко следващо обновяване сваля само новото и промененото.
 
 **[Отвори страницата и си вземи бутона →](https://petarivanov03.github.io/nbu-lekcii/)**
