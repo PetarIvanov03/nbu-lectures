@@ -4,7 +4,7 @@
 
 Всички материали от курсовете ти в [Moodle на НБУ](https://e-edu.nbu.bg), подредени в папка на компютъра. Всяко следващо обновяване сваля само новото и промененото.
 
-**[Отвори страницата и си вземи бутона →](https://petarivanov03.github.io/nbu-lekcii/)**
+**[Отвори страницата и си вземи бутона →](https://petarivanov03.github.io/nbu-lectures/)**
 
 ![Курсовете вляво, материалите на избрания курс вдясно](preview.webp)
 
@@ -12,7 +12,7 @@
 
 ## Как се ползва
 
-1. Завлачи жълтия бутон от [страницата](https://petarivanov03.github.io/nbu-lekcii/) в лентата с отметки. Ако лентата не се вижда, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> я показва, а на Mac <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>.
+1. Завлачи жълтия бутон от [страницата](https://petarivanov03.github.io/nbu-lectures/) в лентата с отметки. Ако лентата не се вижда, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> я показва, а на Mac <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>.
 2. Отвори [e-edu.nbu.bg](https://e-edu.nbu.bg) и натисни отметката.
 3. Влез с името и паролата си от Moodle, избери курсове и натисни „Запази в папка“.
 
@@ -84,7 +84,7 @@ Moodle на НБУ не позволява на чужди сайтове да �
 
 ## Версии
 
-Всяко сливане в `main` получава номер от вида `2026.12.1` и бележка какво е влязло, в [Releases](https://github.com/PetarIvanov03/nbu-lekcii/releases). Прави го `.github/version.mjs`. Файлът е общ за всички приложения и не се променя тук.
+Всяко сливане в `main` получава номер от вида `2026.12.1` и бележка какво е влязло, в [Releases](https://github.com/PetarIvanov03/nbu-lectures/releases). Прави го `.github/version.mjs`. Файлът е общ за всички приложения и не се променя тук.
 
 ## Кодът
 

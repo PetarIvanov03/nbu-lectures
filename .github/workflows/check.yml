@@ -1,0 +1,63 @@
+name: Check
+
+# Every pull request, and develop after a merge. There is no build step, so this only
+# catches what would break the page, the bookmark or the script for everybody.
+# The bookmark itself needs a real Moodle account and is tried by hand.
+
+on:
+  pull_request:
+  push:
+    branches: [develop]
+
+permissions: {}
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Without "type": "module" node --check says yes to a broken module.
+      - name: The JavaScript can be read
+        run: |
+          echo '{ "type": "module" }' > package.json
+          for file in index.js app/*.js; do node --check "$file"; done
+      - name: The files fit together
+        run: |
+          node --input-type=module <<'JS'
+          import { existsSync, readFileSync } from 'node:fs';
+          import { dirname, join } from 'node:path';
+
+          const read = (file) => readFileSync(file, 'utf8');
+          const missing = [];
+          const links = (file, pattern) => {
+            for (const [, link] of read(file).matchAll(pattern)) {
+              if (!/^(#|data:|https?:)/.test(link) && !existsSync(join(dirname(file), link))) missing.push(`${file}: no file ${link}`);
+            }
+          };
+          links('index.html', /(?:href|src|srcset)="([^"]+)"/g);
+          for (const css of ['index.css', 'app/app.css']) links(css, /url\(["']?([^"')]+)/g);
+
+          // What a module takes from its neighbour must be given by it.
+          for (const file of ['app/app.js', 'app/moodle.js', 'app/save.js']) {
+            for (const [, names, from] of read(file).matchAll(/import\s*\{([^}]+)\}\s*from\s*'(\.[^']+)'/g)) {
+              const source = join(dirname(file), from);
+              if (!existsSync(source)) { missing.push(`${file}: no file ${from}`); continue; }
+              for (const name of names.split(',').map((part) => part.trim().split(/\s+as\s+/)[0]).filter(Boolean)) {
+                if (!new RegExp(`export\\s+(?:async\\s+)?(?:const|let|class|function\\*?)\\s+${name}\\b`).test(read(source))) missing.push(`${file}: ${from} does not export ${name}`);
+              }
+            }
+          }
+          for (const problem of missing) console.log(`::error::${problem}`);
+          process.exitCode = missing.length ? 1 : 0;
+          JS
+      - name: The Python script starts
+        run: python3 nbu_lekcii.py --help

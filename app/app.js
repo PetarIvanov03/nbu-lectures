@@ -9,7 +9,7 @@ const HERE = new URL('.', import.meta.url);
 const CAN_FOLDER = 'showDirectoryPicker' in window;
 const FOLDER = 'НБУ лекции';
 // Страницата за проблеми е на автора, затова линкът към нея не излиза в чуждо копие (fork).
-const REPORT = HERE.hostname === 'petarivanov03.github.io' && `${HERE.origin}/portfolio/report/?app=nbu`;
+const REPORT = ['nbu.ivanovp.site', 'petarivanov03.github.io'].includes(HERE.hostname) && 'https://ivanovp.site/report/?app=nbu';
 const LIMITS = [['0', 'всички файлове'], ['50', 'файлове до 50 MB'], ['200', 'файлове до 200 MB'], ['1000', 'файлове до 1 GB']];
 
 const app = {
