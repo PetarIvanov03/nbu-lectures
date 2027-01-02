@@ -34,11 +34,12 @@ document.querySelector('#copy').addEventListener('click', async () => {
   }
 });
 
-// Линкове към кода, ако страницата е в GitHub Pages: потребител.github.io/хранилище/
-const user = /^([\w-]+)\.github\.io$/.exec(location.hostname)?.[1];
+// Линкове към кода, ако страницата е на адреса на автора или в GitHub Pages: потребител.github.io/хранилище/
+const own = location.hostname === 'nbu.ivanovp.site';
+const user = own ? 'petarivanov03' : /^([\w-]+)\.github\.io$/.exec(location.hostname)?.[1];
 if (user === 'petarivanov03') document.querySelector('.report').hidden = false; // страницата за проблеми е на автора, не е за чуждо копие
 if (user) {
-  const repo = `https://github.com/${user}/${location.pathname.split('/')[1] || location.hostname}`;
+  const repo = `https://github.com/${user}/${own ? 'nbu-lectures' : location.pathname.split('/')[1] || location.hostname}`;
   for (const line of document.querySelectorAll('.source')) {
     line.hidden = false;
     line.querySelector('a').href = line.textContent.includes('код') ? repo : `${repo}#автоматично-всеки-ден`;
